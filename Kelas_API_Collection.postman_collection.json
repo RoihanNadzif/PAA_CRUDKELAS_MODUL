@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "kelas-api-jwt-2028",
+    "name": "Kelas API - JWT Auth (Roihan Nadzif)",
+    "description": "API Manajemen Murid + JWT Authentication.\n\nRole: admin → GET, POST, PUT, DELETE\nRole: users → GET only\n\nLangkah:\n1. Jalankan POST /api/Login dengan query param namaUser & password\n2. Copy token dari response\n3. Gunakan token di tab Authorization → Bearer Token",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (dapatkan token)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Login?namaUser=admin&password=admin123",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Login"],
+              "query": [
+                { "key": "namaUser", "value": "admin"    },
+                { "key": "password", "value": "admin123" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Kelas (Murid)",
+      "item": [
+        {
+          "name": "GET Semua Murid (publik)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Murid by ID (perlu token)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Tambah Murid (admin only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fajar Ramadhan\",\n  \"nis\": \"2024006\",\n  \"ttl\": \"Jember, 10 Mei 2008\",\n  \"jenis_kelamin\": \"L\",\n  \"alamat\": \"Jl. Gatot Subroto No.9, Jember\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Update Murid (admin only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fajar Ramadhan (edit)\",\n  \"nis\": \"2024006\",\n  \"ttl\": \"Jember, 10 Mei 2008\",\n  \"jenis_kelamin\": \"L\",\n  \"alamat\": \"Jl. Veteran No.1, Jember\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas/6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas", "6"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Hapus Murid (admin only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas/6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas", "6"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7108",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "paste_token_hasil_login_disini",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@_1._8_Tugas_Mandiri_Roihan_Nadzif_242410102028_HostAddress = http://localhost:5281
+
+GET {{_1._8_Tugas_Mandiri_Roihan_Nadzif_242410102028_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
